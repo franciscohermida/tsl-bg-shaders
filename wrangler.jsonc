@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tsl-bg-shaders",
+	"compatibility_date": "2026-06-16",
+	// Cloudflare Workers Static Assets. `pnpm build` (tsc + vite) emits the
+	// gallery to ./dist; wrangler serves that directory. SPA fallback returns
+	// index.html for any unknown path.
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application"
+	}
+}

@@ -1,0 +1,29 @@
+{
+  "name": "tsl-bg-shaders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A curated collection of GPU shader backgrounds for hero sections, built with Three.js TSL.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "serve": "vite preview --port 8777",
+    "cf-preview": "wrangler dev",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

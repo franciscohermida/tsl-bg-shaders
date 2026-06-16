@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>effect demo</title>
+	<style>
+		html, body { margin: 0; height: 100%; overflow: hidden; }
+		#bg { position: fixed; inset: 0; z-index: 0; }
+		.label { position: fixed; left: 24px; bottom: 20px; z-index: 2; font: 600 13px/1 system-ui;
+			color: #fff; mix-blend-mode: difference; letter-spacing: .04em; }
+	</style>
+</head>
+<body>
+	<div id="bg"></div>
+	<div class="label" id="label">loading…</div>
+	<script type="module">
+		// ?fx=flow-field|attractors|galaxy|color-dust ...
+		const name = new URLSearchParams(location.search).get('fx') || 'flow-field';
+		const label = document.getElementById('label');
+		try {
+			const mod = await import(`./${name}.js`);
+			const fx = mod.default('#bg');
+			window.__fx = fx;
+			label.textContent = name + (fx.uniforms ? '' : '');
+		} catch (err) {
+			label.textContent = 'ERROR: ' + err.message;
+			console.error(err);
+		}
+	</script>
+</body>
+</html>
